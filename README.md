@@ -15,7 +15,7 @@ A **Blackbird cookbook** — username search across social platforms. Second-tie
 
 ## Repository role and status
 
-**Status:** Active, public — seeding. Pattern passes land in follow-up work from fleet-verified setups; the tables below list what is planned, not what is already written.
+**Status:** Active, public — first pattern pass landed. The offline pattern below is runnable; live-tool passes remain planned.
 
 **What this repository is:** Blackbird patterns — see the table below.
 
@@ -29,33 +29,41 @@ Practitioners who check username presence across social platforms.
 
 ## Prerequisites
 
+None of the items below are required for the offline pattern; they apply to live-tool passes.
+
 - Blackbird in the fleet Python environment
 - A username you own or are authorized to research
 - Python 3.11+
 
-## Patterns (planned)
+## Patterns
 
-**Nothing below exists yet.**
+One offline pattern is runnable now. It uses bundled fixture data; no credentials, network calls, or upstream binaries are required.
 
-| # | Example | What it will demonstrate |
-|---|---------|--------------------------|
-| 01 | `01-first-search` | A first search and its output |
-| 02 | `02-platforms` | Platform coverage and result quality |
-| 03 | `03-output` | Exporting results for triage |
+| # | Example | What it demonstrates | Status |
+|---|---------|----------------------|--------|
+| 01 | `examples/pattern.py` | Normalize a Blackbird account result into a flat record. | Runnable offline with bundled fixture |
+| 02+ | planned live-tool passes | Documented in the original roadmap notes | Not written |
 
 ## Repository layout
 
 ```text
 blackbird-cookbook/
-├── examples/          # pattern passes, landing in follow-up work
+├── examples/          # runnable offline pattern
+├── tests/             # stdlib unittest checks
 ├── README.md
 └── LICENSE
 ```
 
-## Roadmap
+## Verification
 
-- First pattern pass: the first two table rows
-- Second pass: the remaining rows, from fleet-verified setups
+Run from the repository root:
+
+```bash
+python examples/pattern.py
+python -m unittest discover -s tests
+```
+
+The pattern contains original MIT code only; the upstream tool keeps its own license and is not bundled here.
 
 ## Contributing
 
